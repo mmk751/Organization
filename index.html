@@ -7,11 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F3F1E9;
-    --paper-2:#EAE7DA;
+    --paper:#FFFFFF;
+    --paper-2:#F4F5F7;
     --ink:#1C2333;
     --ink-soft:#4B5266;
-    --line:#C9C4B2;
+    --line:#DADDE3;
     --gold:#A9791C;
     --gold-fill:#F3E4BF;
     --emerald:#2F6844;
@@ -19,7 +19,7 @@
     --rust:#9C4B34;
     --rust-fill:#F3E0D7;
     --slate:#5B6072;
-    --slate-fill:#E5E4DC;
+    --slate-fill:#ECEEF2;
     --steel:#2E5C68;
     --steel-fill:#DCE7E6;
     --plum:#5B4B8A;
@@ -29,7 +29,7 @@
   }
   *{box-sizing:border-box;}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
-  .wrap{max-width:1120px;margin:0 auto;padding:32px 28px 64px;}
+  .wrap{max-width:1300px;margin:0 auto;padding:32px 28px 64px;}
   .masthead{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px;display:flex;justify-content:flex-end;align-items:flex-end;}
   .masthead h1{font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;margin:0;letter-spacing:0.2px;}
   .masthead .sub{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);text-align:right;line-height:1.5;}
@@ -148,6 +148,79 @@
   .teil-table input[type="text"],.teil-table input[type="number"]{width:100%;border:none;background:transparent;font-family:inherit;font-size:12.5px;color:var(--ink);padding:2px;outline:none;}
   .teil-table input:focus{background:var(--paper);border-radius:3px;}
   .teil-summary{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);margin-top:6px;}
+
+  /* ---------- Bewerbungen: Funnel / Kanban ---------- */
+  .bew-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 16px;}
+  .seg{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden;}
+  .seg button{border:none;border-radius:0;padding:6px 14px;font-size:12px;}
+  .seg button.on{background:var(--ink);color:#fff;}
+  .bew-toolbar input[type=search],.bew-toolbar select{font-family:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:5px;padding:6px 9px;background:#fff;color:var(--ink);}
+  .bew-toolbar input[type=search]{min-width:190px;}
+  .bew-toolbar .spacer{flex:1;}
+  .bew-head{display:grid;grid-template-columns:minmax(320px,1.3fr) 1fr;gap:22px;margin-bottom:18px;align-items:stretch;}
+  .funnel{display:flex;flex-direction:column;gap:3px;}
+  .f-row{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:8px;font-size:11.5px;}
+  .f-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.3px;color:var(--ink-soft);text-align:right;}
+  .f-track{display:flex;justify-content:center;}
+  .f-bar{height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;min-width:28px;transition:width .3s;}
+  .f-conv{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:10px 13px;}
+  .kpi .n{font-family:'Source Serif 4',serif;font-size:24px;font-weight:600;line-height:1.1;}
+  .kpi .l{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.3px;color:var(--ink-soft);margin-top:3px;}
+  .kpi.warn .n{color:var(--rust);}
+  .board{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px;}
+  .col{background:var(--paper-2);border-radius:8px;padding:8px;min-height:240px;display:flex;flex-direction:column;gap:7px;border:1px solid transparent;transition:border-color .15s,background .15s;}
+  .col.over{border-color:var(--ink);background:#EEF0F3;}
+  .col-head{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 4px;}
+  .col-head .cnt{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .col-add{background:none;border:1px dashed var(--line);color:var(--ink-soft);font-size:12px;padding:5px;border-radius:6px;margin-top:auto;}
+  .col-add:hover{background:#fff;color:var(--ink);border-color:var(--ink);}
+  .card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:6px;padding:8px 9px 7px;cursor:grab;box-shadow:0 1px 2px rgba(20,25,40,0.04);font-size:12.5px;position:relative;}
+  .card:hover{border-color:var(--ink-soft);box-shadow:0 2px 6px rgba(20,25,40,0.08);}
+  .card.dragging{opacity:0.4;}
+  .card.drop-before{box-shadow:0 -3px 0 var(--ink);}
+  .card.closed{opacity:0.7;}
+  .card .co{font-weight:600;font-size:13px;line-height:1.25;padding-right:14px;}
+  .card .ro{color:var(--ink-soft);font-size:12px;margin-top:1px;}
+  .card .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:1px 6px;border-radius:8px;background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line);white-space:normal;max-width:100%;}
+  .chip.red{background:var(--rust-fill);color:var(--rust);border-color:var(--rust);}
+  .chip.gold{background:var(--gold-fill);color:var(--gold);border-color:var(--gold);}
+  .card .nx{font-size:11.5px;margin-top:6px;color:var(--ink);border-top:1px dashed var(--line);padding-top:5px;}
+  .card .nx b{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:500;text-transform:uppercase;color:var(--ink-soft);margin-right:4px;}
+  .card .prio{position:absolute;top:9px;right:8px;width:8px;height:8px;border-radius:50%;}
+  .card .mv{display:flex;justify-content:space-between;margin-top:6px;}
+  .card .mv button{background:none;border:1px solid transparent;color:var(--ink-soft);padding:0 6px;font-size:13px;line-height:18px;border-radius:4px;}
+  .card .mv button:hover{border-color:var(--line);color:var(--ink);background:var(--paper-2);}
+  .card .mv button:disabled{visibility:hidden;}
+  .card .docs{height:3px;background:var(--paper-2);border-radius:2px;margin-top:6px;overflow:hidden;}
+  .card .docs i{display:block;height:100%;background:var(--emerald);}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(20,25,40,0.35);display:flex;justify-content:center;align-items:flex-start;padding:40px 16px;overflow-y:auto;z-index:50;}
+  .modal{background:#fff;border-radius:10px;width:min(860px,100%);box-shadow:0 20px 50px rgba(20,25,40,0.25);border:1px solid var(--ink);}
+  .modal-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 12px;border-bottom:1px solid var(--line);}
+  .modal-h input{font-family:'Source Serif 4',serif;font-size:21px;font-weight:600;border:none;outline:none;width:100%;color:var(--ink);padding:0;}
+  .modal-h input.sub{font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;font-weight:400;color:var(--ink-soft);margin-top:2px;}
+  .modal-b{padding:6px 22px 20px;}
+  .m-sec{margin-top:16px;}
+  .m-sec-t{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.4px;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:10px;}
+  .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;}
+  .m-f{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .m-f.w2{grid-column:span 2;}.m-f.w3{grid-column:span 3;}
+  .m-f label{font-size:11px;color:var(--ink-soft);}
+  .m-f input,.m-f select,.m-f textarea,.iv-table input,.iv-table select{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:5px;padding:6px 8px;color:var(--ink);background:#fff;outline:none;width:100%;min-width:0;}
+  .m-f input:focus,.m-f select:focus,.m-f textarea:focus,.iv-table input:focus,.iv-table select:focus{border-color:var(--ink);}
+  .m-f textarea{resize:vertical;min-height:110px;line-height:1.5;}
+  .m-f .inline{display:flex;gap:6px;}
+  .m-f .inline a{font-size:12px;align-self:center;color:var(--blue);white-space:nowrap;}
+  .docs-grid{display:flex;flex-wrap:wrap;gap:8px 18px;}
+  .docs-grid label{display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;}
+  .iv-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  .iv-table th{font-size:10px;padding:3px 4px;border-bottom:1px solid var(--line);}
+  .iv-table td{border:none;padding:3px 4px;}
+  .verlauf{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .modal-f{display:flex;justify-content:space-between;padding:12px 22px;border-top:1px solid var(--line);background:var(--paper-2);border-radius:0 0 10px 10px;}
 </style>
 </head>
 <body>
@@ -326,6 +399,500 @@ const SECTIONS = [
 
 ];
 
+
+// ================= Bewerbungen: Funnel / Kanban =================
+const BEW_STAGES = ["Recherche","Vorbereitung","Beworben","Interview","Angebot","Angenommen"];
+const BEW_CLOSED = ["Abgelehnt","Zurückgezogen"];
+const TYP_OPTIONS = ["–","Praktikum","Werkstudent","Insight / Programm","Spring Week","Festanstellung","Stipendium","Wettbewerb","Sonstiges"];
+const PRIO_OPTIONS = ["–","Hoch","Mittel","Niedrig"];
+const KANAL_OPTIONS = ["–","Karriereseite","LinkedIn","Referral","Karrieremesse","Uni-Event / Club","E-Mail / Initiativ","Headhunter","Sonstiges"];
+const DOC_OPTIONS = ["Lebenslauf","Anschreiben","Zeugnisse / Transcript","Referenzen","Online-Test","Video-Interview","Case-Vorbereitung"];
+const INTERVIEW_ART = ["HR / Screening","Fit / Behavioral","Case","Technisch","Assessment Center","Final Round","Sonstiges"];
+const TRACK_COLOR = {"Finance":"var(--blue)","Consulting":"var(--plum)","Andere":"var(--steel)"};
+const PRIO_COLOR = {"Hoch":"var(--rust)","Mittel":"var(--gold)","Niedrig":"var(--slate)"};
+const STAGE_FILL = {"Recherche":["--slate-fill","--slate"],"Vorbereitung":["--slate-fill","--slate"],"Beworben":["--blue-fill","--blue"],"Interview":["--gold-fill","--gold"],"Angebot":["--emerald-fill","--emerald"],"Angenommen":["--emerald-fill","--emerald"]};
+let bewDrag = null;
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+function todayISO(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function daysUntil(iso){
+  if(!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const [y,m,d] = iso.split('-').map(Number);
+  const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((new Date(y,m-1,d) - t) / 86400000);
+}
+function shortDate(iso){
+  const m = (iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}.${m[2]}.` : (iso||'');
+}
+function recordStatus(row){
+  row.verlauf = row.verlauf || [];
+  const last = row.verlauf[row.verlauf.length-1];
+  if(!last || last.status !== row.status) row.verlauf.push({status: row.status, datum: todayISO()});
+  if(row.status === 'Beworben' && !row.beworbenAm) row.beworbenAm = todayISO();
+}
+function setBewStatus(row, status){
+  if(row.status === status) return;
+  row.status = status;
+  recordStatus(row);
+}
+function colKeyFor(status){ return BEW_CLOSED.includes(status) ? 'Abgesagt' : (BEW_STAGES.includes(status) ? status : 'Recherche'); }
+function reachedIndex(row){
+  let idx = BEW_STAGES.indexOf(row.status);
+  (row.verlauf||[]).forEach(v => { idx = Math.max(idx, BEW_STAGES.indexOf(v.status)); });
+  if(idx < 0) idx = row.status === 'Abgelehnt' ? 2 : 0;
+  return idx;
+}
+function lastActiveStage(row){
+  const v = (row.verlauf||[]).filter(x => BEW_STAGES.includes(x.status));
+  return v.length ? v[v.length-1].status : 'Beworben';
+}
+function bewMatchesFilter(row){
+  const f = state.bewFilter || {};
+  if(f.q){
+    const hay = [row.unternehmen,row.rolle,row.bereich,row.standort,row.notizen,row.kontakt].join(' ').toLowerCase();
+    if(!hay.includes(f.q.toLowerCase())) return false;
+  }
+  if(f.track && f.track !== 'alle' && (row.track||'–') !== f.track) return false;
+  if(f.typ && f.typ !== 'alle' && (row.typ||'–') !== f.typ) return false;
+  if(f.prio && f.prio !== 'alle' && (row.prioritaet||'–') !== f.prio) return false;
+  return true;
+}
+function bewSort(list){
+  const mode = (state.bewFilter||{}).sort || 'manuell';
+  if(mode === 'manuell') return list;
+  const pr = {"Hoch":0,"Mittel":1,"Niedrig":2,"–":3};
+  const copy = list.slice();
+  if(mode === 'prio') copy.sort((a,b) => (pr[a.prioritaet||'–']) - (pr[b.prioritaet||'–']));
+  if(mode === 'frist') copy.sort((a,b) => parseDateKey(a.deadline) - parseDateKey(b.deadline));
+  if(mode === 'name') copy.sort((a,b) => (a.unternehmen||'').localeCompare(b.unternehmen||'', 'de'));
+  return copy;
+}
+
+function renderBewToolbar(panel, section){
+  const rows = state.data.bewerbungen;
+  state.bewFilter = state.bewFilter || {};
+  const f = state.bewFilter;
+  const bar = el('div','bew-toolbar');
+  const seg = el('div','seg');
+  [['funnel','Funnel'],['tabelle','Tabelle']].forEach(([k,l]) => {
+    const b = el('button', (state.bewView||'funnel')===k ? 'on' : '', l);
+    b.onclick = () => { state.bewView = k; save(); render(); };
+    seg.appendChild(b);
+  });
+  bar.appendChild(seg);
+
+  const isFunnel = (state.bewView||'funnel') === 'funnel';
+  const q = document.createElement('input');
+  q.type = 'search'; q.placeholder = 'Suchen …'; q.value = f.q || '';
+  q.oninput = () => { f.q = q.value; renderBoardOnly(); };
+  if(isFunnel) bar.appendChild(q);
+
+  function mkSel(key, label, opts){
+    const s = document.createElement('select');
+    s.title = label;
+    [['alle', label + ': alle']].concat(opts.map(o => [o, o])).forEach(([v,t]) => {
+      const o = el('option', null, t); o.value = v; if((f[key]||'alle')===v) o.selected = true; s.appendChild(o);
+    });
+    s.onchange = () => { f[key] = s.value; save(); renderBoardOnly(); };
+    if(isFunnel) bar.appendChild(s);
+  }
+  mkSel('track','Track', TRACK_OPTIONS);
+  mkSel('typ','Typ', TYP_OPTIONS);
+  mkSel('prio','Priorität', PRIO_OPTIONS);
+  const sortSel = document.createElement('select');
+  [['manuell','Sortierung: manuell'],['prio','Sortierung: Priorität'],['frist','Sortierung: Frist'],['name','Sortierung: A–Z']].forEach(([v,t]) => {
+    const o = el('option', null, t); o.value = v; if((f.sort||'manuell')===v) o.selected = true; sortSel.appendChild(o);
+  });
+  sortSel.onchange = () => { f.sort = sortSel.value; save(); renderBoardOnly(); };
+  if(isFunnel) bar.appendChild(sortSel);
+
+  bar.appendChild(el('div','spacer'));
+  const add = el('button', null, '+ Neue Bewerbung');
+  add.onclick = () => { const r = newBewRow('Recherche'); openBewDetail(r, true); };
+  bar.appendChild(add);
+  panel.appendChild(bar);
+}
+
+function newBewRow(status){
+  const r = emptyRow(SECTIONS[0]);
+  r.status = status; r.id = makeId();
+  r.verlauf = [{status, datum: todayISO()}];
+  if(status === 'Beworben') r.beworbenAm = todayISO();
+  state.data.bewerbungen.push(r);
+  save();
+  return r;
+}
+
+function renderFunnelHead(container){
+  const rows = state.data.bewerbungen.filter(bewMatchesFilter);
+  const head = el('div','bew-head');
+  const funnel = el('div','funnel');
+  const reached = BEW_STAGES.map((_,i) => rows.filter(r => reachedIndex(r) >= i).length);
+  const max = Math.max(1, reached[0]);
+  BEW_STAGES.forEach((st, i) => {
+    const r = el('div','f-row');
+    r.appendChild(el('div','f-label', st));
+    const tr = el('div','f-track');
+    const bar = el('div','f-bar', String(reached[i]));
+    const [fill, ink] = STAGE_FILL[st];
+    bar.style.width = Math.max(8, (reached[i]/max)*100) + '%';
+    bar.style.background = `var(${fill})`; bar.style.color = `var(${ink})`; bar.style.border = `1px solid var(${ink})`;
+    tr.appendChild(bar); r.appendChild(tr);
+    const conv = i===0 ? '' : (reached[i-1] ? `${Math.round(reached[i]/reached[i-1]*100)} %` : '–');
+    r.appendChild(el('div','f-conv', i===0 ? 'erreicht' : '↳ ' + conv));
+    funnel.appendChild(r);
+  });
+  head.appendChild(funnel);
+
+  const kpis = el('div','kpis');
+  const aktiv = rows.filter(r => ['Vorbereitung','Beworben','Interview','Angebot'].includes(r.status)).length;
+  const fristen = rows.filter(r => { const d = daysUntil(r.deadline); return d !== null && d >= 0 && d <= 14 && ['Recherche','Vorbereitung'].includes(r.status); }).length;
+  const today = todayISO();
+  const ivs = rows.reduce((n,r) => n + (r.interviews||[]).filter(iv => iv.datum && iv.datum >= today).length, 0);
+  const closed = rows.filter(r => BEW_CLOSED.includes(r.status)).length;
+  const beworben = reached[2];
+  const quote = beworben ? Math.round(reached[3]/beworben*100) + ' %' : '–';
+  [[aktiv,'Aktive Prozesse'],[fristen,'Fristen ≤ 14 Tage', fristen>0],[ivs,'Anstehende Interviews'],[quote,'Beworben → Interview'],[reached[5],'Angenommen'],[closed,'Abgesagt / zurückgezogen']].forEach(([n,l,warn]) => {
+    const k = el('div','kpi' + (warn ? ' warn' : ''));
+    k.appendChild(el('div','n', String(n)));
+    k.appendChild(el('div','l', l));
+    kpis.appendChild(k);
+  });
+  head.appendChild(kpis);
+  container.appendChild(head);
+}
+
+function renderBoard(container){
+  const rows = state.data.bewerbungen;
+  const board = el('div','board');
+  const cols = BEW_STAGES.map(s => ({key:s, label:s, cls:statusClass(s)})).concat([{key:'Abgesagt', label:'Abgesagt', cls:statusClass('Abgelehnt')}]);
+  cols.forEach(c => {
+    const col = el('div','col');
+    const items = bewSort(rows.filter(r => colKeyFor(r.status) === c.key && bewMatchesFilter(r)));
+    const head = el('div','col-head');
+    head.appendChild(el('span','stamp ' + c.cls, c.label));
+    head.appendChild(el('span','cnt', String(items.length)));
+    col.appendChild(head);
+
+    col.ondragover = (e) => { if(!bewDrag) return; e.preventDefault(); col.classList.add('over'); };
+    col.ondragleave = (e) => { if(!col.contains(e.relatedTarget)) col.classList.remove('over'); };
+    col.ondrop = (e) => {
+      if(!bewDrag) return; e.preventDefault();
+      dropBew(bewDrag, c.key, null);
+    };
+
+    items.forEach(r => col.appendChild(renderCard(r, c.key)));
+
+    if(c.key !== 'Abgesagt'){
+      const add = el('button','col-add','+ hinzufügen');
+      add.onclick = () => { const r = newBewRow(c.key); openBewDetail(r, true); };
+      col.appendChild(add);
+    }
+    board.appendChild(col);
+  });
+  container.appendChild(board);
+}
+
+function dropBew(id, colKey, beforeId){
+  const rows = state.data.bewerbungen;
+  const from = rows.findIndex(r => r.id === id);
+  if(from < 0) return;
+  const row = rows[from];
+  if(colKey === 'Abgesagt'){ if(!BEW_CLOSED.includes(row.status)) setBewStatus(row, 'Abgelehnt'); }
+  else setBewStatus(row, colKey);
+  if(beforeId && beforeId !== id){
+    rows.splice(from, 1);
+    const to = rows.findIndex(r => r.id === beforeId);
+    rows.splice(to < 0 ? rows.length : to, 0, row);
+  }
+  bewDrag = null;
+  save(); renderBoardOnly();
+}
+
+function renderCard(r, colKey){
+  const card = el('div','card' + (colKey==='Abgesagt' ? ' closed' : ''));
+  card.draggable = true;
+  card.style.borderLeftColor = TRACK_COLOR[r.track] || 'var(--line)';
+  card.ondragstart = (e) => { bewDrag = r.id; card.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try{ e.dataTransfer.setData('text/plain', r.id); }catch(err){} };
+  card.ondragend = () => { bewDrag = null; card.classList.remove('dragging'); document.querySelectorAll('.col.over,.card.drop-before').forEach(x => x.classList.remove('over','drop-before')); };
+  card.ondragover = (e) => { if(!bewDrag || bewDrag === r.id) return; e.preventDefault(); card.classList.add('drop-before'); };
+  card.ondragleave = () => card.classList.remove('drop-before');
+  card.ondrop = (e) => { if(!bewDrag) return; e.preventDefault(); e.stopPropagation(); dropBew(bewDrag, colKey, r.id); };
+  card.onclick = (e) => { if(e.target.closest('.mv')) return; openBewDetail(r); };
+
+  if(r.prioritaet && PRIO_COLOR[r.prioritaet]){
+    const p = el('span','prio'); p.style.background = PRIO_COLOR[r.prioritaet]; p.title = 'Priorität: ' + r.prioritaet; card.appendChild(p);
+  }
+  card.appendChild(el('div','co', r.unternehmen || '(ohne Namen)'));
+  if(r.rolle) card.appendChild(el('div','ro', r.rolle));
+
+  const chips = el('div','chips');
+  if(colKey === 'Abgesagt') chips.appendChild(el('span','chip red', r.status));
+  if(r.typ && r.typ !== '–') chips.appendChild(el('span','chip', r.typ));
+  if(r.bereich && r.bereich !== '–') chips.appendChild(el('span','chip', r.bereich));
+  if(r.standort) chips.appendChild(el('span','chip', '⌖ ' + r.standort));
+  if(r.deadline && r.deadline !== '–'){
+    const d = daysUntil(r.deadline);
+    let txt = 'Frist ' + (d !== null ? shortDate(r.deadline) : r.deadline), cls = 'chip';
+    const pre = ['Recherche','Vorbereitung'].includes(r.status);
+    if(d !== null && pre){
+      if(d < 0){ txt += ' · abgelaufen'; cls = 'chip red'; }
+      else { txt += ` · ${d===0?'heute':d+' T.'}`; if(d <= 7) cls = 'chip red'; else if(d <= 14) cls = 'chip gold'; }
+    }
+    chips.appendChild(el('span', cls, txt));
+  }
+  const nextIv = (r.interviews||[]).filter(iv => iv.datum && iv.datum >= todayISO()).sort((a,b) => a.datum.localeCompare(b.datum))[0];
+  if(nextIv) chips.appendChild(el('span','chip gold', `Interview ${shortDate(nextIv.datum)}${nextIv.art && nextIv.art!=='–' ? ' · '+nextIv.art : ''}`));
+  if(chips.childNodes.length) card.appendChild(chips);
+
+  if(r.naechster && r.naechster !== '–'){
+    const nx = el('div','nx');
+    nx.appendChild(el('b', null, r.naechsterDatum ? 'Next ' + shortDate(r.naechsterDatum) : 'Next'));
+    nx.appendChild(document.createTextNode(r.naechster));
+    card.appendChild(nx);
+  }
+  const docsDone = DOC_OPTIONS.filter(d => (r.unterlagen||{})[d]).length;
+  if(docsDone){
+    const bar = el('div','docs'); bar.title = `Unterlagen: ${docsDone}/${DOC_OPTIONS.length} abgehakt`;
+    const i = el('i'); i.style.width = (docsDone/DOC_OPTIONS.length*100) + '%';
+    bar.appendChild(i); card.appendChild(bar);
+  }
+
+  const mv = el('div','mv');
+  const idx = BEW_STAGES.indexOf(r.status);
+  const back = el('button', null, '‹'); back.title = 'Eine Stufe zurück';
+  const fwd = el('button', null, '›'); fwd.title = 'Eine Stufe weiter';
+  if(colKey === 'Abgesagt'){
+    back.title = 'Wieder aktivieren';
+    back.onclick = () => { setBewStatus(r, lastActiveStage(r)); save(); renderBoardOnly(); };
+    fwd.disabled = true;
+  } else {
+    back.disabled = idx <= 0;
+    fwd.disabled = idx >= BEW_STAGES.length-1;
+    back.onclick = () => { setBewStatus(r, BEW_STAGES[idx-1]); save(); renderBoardOnly(); };
+    fwd.onclick = () => { setBewStatus(r, BEW_STAGES[idx+1]); save(); renderBoardOnly(); };
+  }
+  mv.appendChild(back); mv.appendChild(fwd);
+  card.appendChild(mv);
+  return card;
+}
+
+function renderBoardOnly(){
+  const host = document.getElementById('bewHost');
+  if(!host) return render();
+  host.innerHTML = '';
+  renderFunnelHead(host);
+  renderBoard(host);
+}
+
+function renderFunnelPanel(panel){
+  const host = el('div'); host.id = 'bewHost';
+  panel.appendChild(host);
+  renderFunnelHead(host);
+  renderBoard(host);
+}
+
+// ---------- Detailansicht ----------
+function openBewDetail(row, isNew){
+  closeBewDetail();
+  const bg = el('div','modal-bg'); bg.id = 'bewModal';
+  const m = el('div','modal');
+  bg.appendChild(m);
+  bg.onmousedown = (e) => { if(e.target === bg) closeBewDetail(); };
+
+  // Header
+  const h = el('div','modal-h');
+  const titles = el('div'); titles.style.flex = '1';
+  const tIn = document.createElement('input'); tIn.value = row.unternehmen || ''; tIn.placeholder = 'Unternehmen / Organisation';
+  tIn.oninput = () => { row.unternehmen = tIn.value; save(); };
+  const rIn = document.createElement('input'); rIn.className = 'sub'; rIn.value = row.rolle || ''; rIn.placeholder = 'Rolle / Programm';
+  rIn.oninput = () => { row.rolle = rIn.value; save(); };
+  titles.appendChild(tIn); titles.appendChild(rIn);
+  h.appendChild(titles);
+  const stSel = document.createElement('select');
+  STATUS_OPTIONS.forEach(o => { const op = el('option', null, o); op.value = o; if(row.status===o) op.selected = true; stSel.appendChild(op); });
+  stSel.className = 'cellsel stamp ' + statusClass(row.status); stSel.style.width = 'auto'; stSel.style.fontSize = '12px'; stSel.style.padding = '4px 10px'; stSel.style.border = '1px solid';
+  stSel.onchange = () => { setBewStatus(row, stSel.value); stSel.className = 'cellsel stamp ' + statusClass(row.status); save(); renderVerlauf(); toggleAbsage(); };
+  h.appendChild(stSel);
+  const x = el('button','del','✕'); x.title = 'Schließen'; x.onclick = closeBewDetail; x.style.fontSize = '18px';
+  h.appendChild(x);
+  m.appendChild(h);
+
+  const b = el('div','modal-b');
+  m.appendChild(b);
+
+  function sec(title){ const s = el('div','m-sec'); s.appendChild(el('div','m-sec-t', title)); const g = el('div','m-grid'); s.appendChild(g); b.appendChild(s); return g; }
+  function fld(grid, label, key, type, opts, cls, ph){
+    const f = el('div','m-f' + (cls ? ' '+cls : ''));
+    f.appendChild(el('label', null, label));
+    let inp;
+    if(type === 'select'){
+      inp = document.createElement('select');
+      opts.forEach(o => { const op = el('option', null, o); op.value = o; if((row[key]||opts[0])===o) op.selected = true; inp.appendChild(op); });
+      inp.onchange = () => { row[key] = inp.value; save(); };
+    } else if(type === 'textarea'){
+      inp = document.createElement('textarea'); inp.value = row[key] || '';
+      inp.oninput = () => { row[key] = inp.value; save(); };
+    } else {
+      inp = document.createElement('input'); inp.type = type || 'text'; inp.value = row[key] || '';
+      inp.oninput = () => { row[key] = inp.value; save(); };
+    }
+    if(ph) inp.placeholder = ph;
+    f.appendChild(inp);
+    grid.appendChild(f);
+    return {f, inp};
+  }
+
+  let g = sec('Grunddaten');
+  fld(g,'Typ','typ','select',TYP_OPTIONS);
+  fld(g,'Track','track','select',TRACK_OPTIONS);
+  fld(g,'Priorität','prioritaet','select',PRIO_OPTIONS);
+  fld(g,'Bereich / Abteilung','bereich','text',null,null,'z.B. M&A, Strategy');
+  fld(g,'Standort','standort','text',null,null,'z.B. Zürich');
+  fld(g,'Sprache','sprache','select',["–","Deutsch","Englisch","Gemischt","Andere"]);
+
+  g = sec('Termine');
+  // Deadline: Datum oder Freitext
+  {
+    const f = el('div','m-f'); f.appendChild(el('label', null, 'Bewerbungsfrist'));
+    const inp = document.createElement('input');
+    const isIso = /^\d{4}-\d{2}-\d{2}$/.test(row.deadline||'');
+    inp.type = isIso || !row.deadline || row.deadline === '–' ? 'date' : 'text';
+    inp.value = inp.type === 'date' ? (isIso ? row.deadline : '') : row.deadline;
+    inp.oninput = () => { row.deadline = inp.value; save(); };
+    f.appendChild(inp);
+    if(inp.type === 'text'){
+      const sw = el('a', null, 'als Datum wählen'); sw.href = '#'; sw.style.fontSize = '11px'; sw.style.color = 'var(--blue)';
+      sw.onclick = (e) => { e.preventDefault(); inp.type = 'date'; inp.value = ''; sw.remove(); };
+      f.appendChild(sw);
+    }
+    g.appendChild(f);
+  }
+  fld(g,'Beworben am','beworbenAm','date');
+  fld(g,'Rückmeldung erwartet','rueckmeldung','date');
+  fld(g,'Beginn','start','date');
+  fld(g,'Ende','ende','date');
+  fld(g,'Vergütung','verguetung','text',null,null,'z.B. CHF 4’000 / Monat');
+  fld(g,'Nächster Schritt','naechster','text',null,'w2','z.B. Online-Test bearbeiten');
+  fld(g,'… bis wann','naechsterDatum','date');
+
+  g = sec('Kanal & Kontakt');
+  fld(g,'Kanal','kanal','select',KANAL_OPTIONS);
+  fld(g,'Referral / Empfehlung durch','referral','text');
+  {
+    const f = el('div','m-f'); f.appendChild(el('label', null, 'Link zur Ausschreibung'));
+    const wrap = el('div','inline');
+    const inp = document.createElement('input'); inp.type = 'url'; inp.value = row.link || ''; inp.placeholder = 'https://…';
+    const a = el('a', null, 'öffnen ↗'); a.target = '_blank'; a.rel = 'noopener';
+    const upd = () => { const ok = /^https?:\/\//.test(row.link||''); a.href = ok ? row.link : '#'; a.style.visibility = ok ? 'visible' : 'hidden'; };
+    inp.oninput = () => { row.link = inp.value.trim(); save(); upd(); };
+    upd();
+    wrap.appendChild(inp); wrap.appendChild(a); f.appendChild(wrap); g.appendChild(f);
+  }
+  fld(g,'Kontaktperson','kontakt','text',null,null,'Name, Funktion');
+  fld(g,'Kontakt E-Mail / Telefon','kontaktMail','text');
+  fld(g,'Portal-Login / Bewerber-ID','portal','text',null,null,'z.B. Workday-ID (kein Passwort)');
+
+  // Unterlagen
+  {
+    const s = el('div','m-sec'); s.appendChild(el('div','m-sec-t','Unterlagen & Schritte'));
+    const grid = el('div','docs-grid');
+    row.unterlagen = row.unterlagen || {};
+    DOC_OPTIONS.forEach(d => {
+      const lab = el('label'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!row.unterlagen[d];
+      cb.onchange = () => { row.unterlagen[d] = cb.checked; save(); };
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(d)); grid.appendChild(lab);
+    });
+    s.appendChild(grid); b.appendChild(s);
+  }
+
+  // Interviews
+  {
+    const s = el('div','m-sec'); s.appendChild(el('div','m-sec-t','Interviews / Runden'));
+    const host = el('div'); s.appendChild(host); b.appendChild(s);
+    row.interviews = row.interviews || [];
+    const draw = () => {
+      host.innerHTML = '';
+      if(row.interviews.length){
+        const t = el('table','iv-table');
+        const hr = el('tr');
+        [['Datum','16%'],['Art','18%'],['Mit wem','22%'],['Notizen / Feedback','40%'],['','4%']].forEach(([l,w]) => { const th = el('th', null, l); th.style.width = w; hr.appendChild(th); });
+        t.appendChild(hr);
+        row.interviews.forEach((iv, i) => {
+          const tr = el('tr');
+          const mk = (key, type) => { const td = el('td'); const inp = document.createElement('input'); inp.type = type; inp.value = iv[key] || ''; inp.oninput = () => { iv[key] = inp.value; save(); }; td.appendChild(inp); return td; };
+          tr.appendChild(mk('datum','date'));
+          const tdA = el('td'); const sel = document.createElement('select');
+          ["–"].concat(INTERVIEW_ART).forEach(o => { const op = el('option', null, o); op.value = o; if((iv.art||'–')===o) op.selected = true; sel.appendChild(op); });
+          sel.onchange = () => { iv.art = sel.value; save(); }; tdA.appendChild(sel); tr.appendChild(tdA);
+          tr.appendChild(mk('mit','text'));
+          tr.appendChild(mk('notizen','text'));
+          const tdX = el('td'); const xb = el('button','del','✕'); xb.onclick = () => { row.interviews.splice(i,1); save(); draw(); }; tdX.appendChild(xb); tr.appendChild(tdX);
+          t.appendChild(tr);
+        });
+        host.appendChild(t);
+      }
+      const add = el('button','ghost','+ Runde hinzufügen'); add.style.cssText = 'font-size:11.5px;padding:4px 10px;margin-top:6px;';
+      add.onclick = () => { row.interviews.push({datum:'', art:'–', mit:'', notizen:''}); if(['Recherche','Vorbereitung','Beworben'].includes(row.status)){ setBewStatus(row,'Interview'); stSel.value = 'Interview'; stSel.className = 'cellsel stamp ' + statusClass('Interview'); renderVerlauf(); } save(); draw(); };
+      host.appendChild(add);
+    };
+    draw();
+  }
+
+  g = sec('Notizen');
+  const abs = fld(g,'Absagegrund / Learnings','absagegrund','text',null,'w3');
+  function toggleAbsage(){ abs.f.style.display = BEW_CLOSED.includes(row.status) ? '' : 'none'; }
+  toggleAbsage();
+  fld(g,'Kurznotiz (erscheint in Tabelle & Timeline)','notizen','text',null,'w3');
+  fld(g,'Ausführliche Notizen','notizenLang','textarea',null,'w3','Gesprächsnotizen, Interview-Vorbereitung, Eindrücke, Fragen …');
+
+  // Verlauf
+  const vs = el('div','m-sec'); vs.appendChild(el('div','m-sec-t','Verlauf'));
+  const vh = el('div','verlauf'); vs.appendChild(vh); b.appendChild(vs);
+  function renderVerlauf(){
+    vh.innerHTML = '';
+    const v = row.verlauf || [];
+    if(!v.length){ vh.textContent = 'Noch keine Statuswechsel erfasst.'; return; }
+    v.forEach((e, i) => {
+      if(i) vh.appendChild(document.createTextNode('→'));
+      const s = el('span','stamp ' + statusClass(e.status), `${e.status} · ${shortDate(e.datum)}`);
+      vh.appendChild(s);
+    });
+  }
+  renderVerlauf();
+
+  // Footer
+  const ft = el('div','modal-f');
+  const del = el('button','ghost','Bewerbung löschen');
+  del.onclick = () => {
+    if(!confirm(`„${row.unternehmen || 'Diese Bewerbung'}“ wirklich löschen?`)) return;
+    const i = state.data.bewerbungen.indexOf(row); if(i >= 0) state.data.bewerbungen.splice(i,1);
+    save(); closeBewDetail();
+  };
+  const done = el('button', null, 'Fertig'); done.onclick = closeBewDetail;
+  ft.appendChild(del); ft.appendChild(done);
+  m.appendChild(ft);
+
+  document.body.appendChild(bg);
+  document.addEventListener('keydown', bewEsc);
+  if(isNew) setTimeout(() => tIn.focus(), 30);
+}
+function bewEsc(e){ if(e.key === 'Escape') closeBewDetail(); }
+function closeBewDetail(){
+  const m = document.getElementById('bewModal');
+  document.removeEventListener('keydown', bewEsc);
+  if(m){ m.remove(); render(); }
+}
+
 let state = null;
 let expandedNotes = new Set();
 let expandedTeil = new Set();
@@ -374,6 +941,7 @@ function parseDateKey(str){
   if(!str) return Infinity;
   let s = str.trim();
   if(s === '–' || s === '-' || s.toLowerCase() === 'prüfen') return Infinity;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return parseExactDateKey(s);
   let m = s.match(/\b(HS|FS)\s?(\d{2,4})\b/i);
   if(m){
     let yr = m[2].length===2 ? 2000+parseInt(m[2]) : parseInt(m[2]);
@@ -411,9 +979,26 @@ function buildTimelineEvents(){
   (state.data.bewerbungen||[]).forEach(r => {
     if(r.deadline && r.deadline.trim() && r.deadline.trim() !== '–'){
       events.push({
-        dateLabel: r.deadline, sortKey: parseDateKey(r.deadline),
+        dateLabel: formatDateDisplay(r.deadline.trim()), sortKey: parseDateKey(r.deadline),
         title: `Deadline: ${r.unternehmen || 'Unternehmen'} – ${r.rolle || ''}`,
         source: 'bewerbung', sourceLabel: 'Bewerbung', notes: r.notizen,
+        statusRow: r, statusOptions: STATUS_OPTIONS, jumpKey: 'bewerbungen'
+      });
+    }
+    (r.interviews||[]).forEach(iv => {
+      if(!iv.datum) return;
+      events.push({
+        dateLabel: formatDateDisplay(iv.datum), sortKey: parseExactDateKey(iv.datum),
+        title: `Interview: ${r.unternehmen || ''}${iv.art && iv.art !== '–' ? ' (' + iv.art + ')' : ''}`,
+        source: 'bewerbung', sourceLabel: 'Interview', notes: iv.mit ? 'mit ' + iv.mit : '',
+        statusRow: r, statusOptions: STATUS_OPTIONS, jumpKey: 'bewerbungen'
+      });
+    });
+    if(r.naechsterDatum && r.naechster && !BEW_CLOSED.includes(r.status)){
+      events.push({
+        dateLabel: formatDateDisplay(r.naechsterDatum), sortKey: parseExactDateKey(r.naechsterDatum),
+        title: `${r.unternehmen || 'Bewerbung'}: ${r.naechster}`,
+        source: 'bewerbung', sourceLabel: 'Nächster Schritt', notes: '',
         statusRow: r, statusOptions: STATUS_OPTIONS, jumpKey: 'bewerbungen'
       });
     }
@@ -572,6 +1157,7 @@ function renderTimelinePanel(panel){
         });
         statusSel.onchange = () => {
           ev.statusRow.status = statusSel.value;
+          if(ev.jumpKey === 'bewerbungen') recordStatus(ev.statusRow);
           statusSel.className = 'cellsel stamp ' + statusClass(statusSel.value);
           save();
         };
@@ -682,6 +1268,15 @@ function render(){
       h2.style.marginBottom = '14px';
     }
 
+    if(section.key === 'bewerbungen'){
+      renderBewToolbar(panel, section);
+      if((state.bewView||'funnel') === 'funnel'){
+        renderFunnelPanel(panel);
+        panelsEl.appendChild(panel);
+        return;
+      }
+    }
+
     if(section.isTimeline){
       renderTimelinePanel(panel);
       panelsEl.appendChild(panel);
@@ -754,6 +1349,7 @@ function render(){
           });
           sel.onchange = () => {
             row[c.k] = sel.value;
+            if(section.key === 'bewerbungen' && c.k === 'status') recordStatus(row);
             save();
             renderBadgeWrap(td, sel, row[c.k]);
             if(section.metric) updateMetric(section, panel);
@@ -806,7 +1402,9 @@ function render(){
         notesBtn.innerHTML = '<i class="ti ti-notes"></i>';
         notesBtn.textContent = '✎';
         notesBtn.title = 'Ausführliche Notizen';
+        if(section.key === 'bewerbungen'){ notesBtn.title = 'Details öffnen'; notesBtn.className = 'notes-toggle'; }
         notesBtn.onclick = () => {
+          if(section.key === 'bewerbungen'){ openBewDetail(row); return; }
           if(expandedNotes.has(row.id)) expandedNotes.delete(row.id); else expandedNotes.add(row.id);
           render();
         };
@@ -977,7 +1575,7 @@ function render(){
     actions.className = 'row-actions';
     const addBtn = document.createElement('button');
     addBtn.textContent = '+ Zeile hinzufügen';
-    addBtn.onclick = () => { rows.push(emptyRow(section)); save(); render(); };
+    addBtn.onclick = () => { if(section.key === 'bewerbungen'){ newBewRow('Recherche'); render(); return; } rows.push(emptyRow(section)); save(); render(); };
     actions.appendChild(addBtn);
     panel.appendChild(actions);
 
@@ -1298,10 +1896,13 @@ function buildCsv(){
     }
     const headers = section.cols.map(c => c.label);
     if(section.hasNotes){ headers.push('Ausführliche Notizen'); }
+    const BEW_EXTRA = [['typ','Typ'],['prioritaet','Priorität'],['standort','Standort'],['sprache','Sprache'],['beworbenAm','Beworben am'],['rueckmeldung','Rückmeldung erwartet'],['naechsterDatum','Nächster Schritt bis'],['verguetung','Vergütung'],['kanal','Kanal'],['referral','Referral'],['link','Link'],['kontakt','Kontaktperson'],['kontaktMail','Kontakt E-Mail/Tel.'],['absagegrund','Absagegrund']];
+    if(section.key === 'bewerbungen'){ BEW_EXTRA.forEach(x => headers.push(x[1])); headers.push('Interviews'); }
     lines.push(headers.map(escapeCsv).join(','));
     (state.data[section.key]||[]).forEach(row => {
       const vals = section.cols.map(c => row[c.k]);
       if(section.hasNotes){ vals.push(row.notizenLang || ''); }
+      if(section.key === 'bewerbungen'){ BEW_EXTRA.forEach(x => vals.push(row[x[0]] || '')); vals.push((row.interviews||[]).map(iv => [iv.datum, iv.art, iv.mit, iv.notizen].filter(Boolean).join(' / ')).join(' | ')); }
       lines.push(vals.map(escapeCsv).join(','));
     });
     lines.push('');
